@@ -1,0 +1,195 @@
+:root {
+  --color-bg-page: #f4f7fb;
+  --color-bg-surface: #ffffff;
+  --color-bg-elevated: #ffffff;
+  --color-bg-accent: #0d6efd;
+  --color-bg-accent-soft: #e7f0ff;
+  --color-text-primary: #1b1f24;
+  --color-text-secondary: #4b5563;
+  --color-text-on-accent: #ffffff;
+  --color-border-default: #d8dee9;
+  --color-border-strong: #8aa6d1;
+  --shadow-md: 0 8px 30px rgba(18, 38, 63, 0.08);
+  --radius-md: 14px;
+  --radius-xl: 20px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+}
+
+[data-theme='dark'] {
+  --color-bg-page: #0f1115;
+  --color-bg-surface: #171a21;
+  --color-bg-elevated: #1f2430;
+  --color-bg-accent: #7aa2ff;
+  --color-bg-accent-soft: #242c3d;
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #c3cedb;
+  --color-text-on-accent: #0f1115;
+  --color-border-default: #2f3848;
+  --color-border-strong: #6f8cc4;
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+body {
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.header,
+.hero,
+.about,
+.quiz,
+.bikes,
+.video,
+.footer {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.header__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-left: auto;
+}
+
+.header__lang-select,
+.header__theme-toggle,
+.quiz__actions button {
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  border-radius: 999px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.header__theme-toggle,
+.hero__form button,
+.quiz__submit,
+.quiz__next {
+  background: var(--color-bg-accent);
+  color: var(--color-text-on-accent);
+  border-color: transparent;
+}
+
+.hero__form,
+.quiz__form,
+.bikes__card,
+.video__container {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.hero__form,
+.quiz__form {
+  padding: var(--spacing-lg);
+}
+
+.hero__form input {
+  width: 100%;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-default);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: var(--spacing-md);
+}
+
+.quiz__progress {
+  height: 8px;
+  background: var(--color-bg-accent-soft);
+  border-radius: 999px;
+  margin-bottom: var(--spacing-md);
+  overflow: hidden;
+}
+
+.quiz__progress-bar {
+  display: block;
+  height: 100%;
+  width: 33.333%;
+  background: linear-gradient(90deg, #06b6d4, var(--color-bg-accent));
+  transition: width 0.4s ease;
+}
+
+.quiz__step {
+  display: none;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.quiz__step.is-active {
+  display: grid;
+  gap: var(--spacing-sm);
+  animation: fadeSlide 0.35s ease forwards;
+}
+
+.quiz__step label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.quiz__actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.quiz__result {
+  margin-top: var(--spacing-md);
+  font-weight: 600;
+  color: var(--color-bg-accent);
+  min-height: 24px;
+}
+
+.bikes__card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.bikes__card:hover {
+  transform: translateY(-4px);
+}
+
+.bikes__card--recommended {
+  border-color: var(--color-border-strong);
+  box-shadow: 0 0 0 3px var(--color-bg-accent-soft), var(--shadow-md);
+}
+
+[data-animate] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+[data-animate].is-in-view {
+  animation: fadeSlide 0.6s ease forwards;
+}
+
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 12px;
+  top: -20px;
+  z-index: 9999;
+  opacity: 0.8;
+  animation: confettiFall 1.2s linear forwards;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(500deg);
+    opacity: 0;
+  }
+}
